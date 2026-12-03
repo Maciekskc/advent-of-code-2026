@@ -2,5 +2,6 @@
 
 public enum FileType
 {
-    List
+    List,
+    String
 }

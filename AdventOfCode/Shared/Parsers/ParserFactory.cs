@@ -10,6 +10,7 @@ public class ParserFactory : IParserFactory
         return type switch
         {
             FileType.List   => new ListParser(),
+            FileType.String => new StringParser(),
             _ => throw new NotSupportedException($"Unsupported type: {type}")
         };
     }
