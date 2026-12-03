@@ -1,4 +1,5 @@
-﻿using Shared;
+﻿using System.Text.Json;
+using Shared;
 using Shared.Parsers;
 using Shared.Services;
 using Shared.Types;
@@ -26,7 +27,6 @@ List<int> indexes = [1];
 indexes.AddRange(input.Select(element => waypoints[element]));
 
 var distance = 0;
-
 for (var i = 1; i < indexes.Count; i++)
 {
     if (indexes[i - 1] > indexes[i])
@@ -41,5 +41,30 @@ for (var i = 1; i < indexes.Count; i++)
     {
         distance += indexes[i] - indexes[i - 1];
     }
+}
+Console.WriteLine($"The answer is {distance}");
+
+Console.WriteLine("""
+                  =========================
+                        Day 2 - Part2
+                  =========================
+                  """);
+var waypointsPart2 = new Dictionary<char, int>()
+{
+    {'r',6},
+    {'o',1},
+    {'y',2},
+    {'g',3},
+    {'b',4},
+    {'v',5},
+};
+
+List<int> indexesPart2 = [6];
+indexesPart2.AddRange(input.Select(element => waypointsPart2[element]));
+indexesPart2.Sort((x,y)=>y.CompareTo(x));
+distance = 0;
+for (var i = 1; i < indexesPart2.Count; i++)
+{
+    distance += (6 - indexesPart2[i-1]) + indexesPart2[i];
 }
 Console.WriteLine($"The answer is {distance}");
